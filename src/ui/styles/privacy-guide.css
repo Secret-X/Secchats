@@ -1,0 +1,18 @@
+.account-guide {
+  padding-block: var(--space-4);
+}
+.account-guide summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.account-guide p,
+.account-guide ol {
+  margin-block: var(--space-3);
+  max-width: 72ch;
+}
+.account-guide ol {
+  padding-inline-start: var(--space-5);
+}
+.account-guide li + li {
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,42 @@
+# Dependencies and generated builds
+node_modules/
+.pnpm-store/
+.wxt/
+.output/
+*.tsbuildinfo
+*.crx
+*.zip
+
+# Local browser state and test reports
+.auth/
+coverage/
+playwright-report/
+test-results/
+
+# Current and legacy exports can contain chat text, wallpaper or media.
+secchats-chat*.txt
+secchats-chat*.json
+secchats-settings*.json
+secchats-theme*.json
+secchats-profile*.png
+secchats-status*.png
+secchats-status*.mp4
+secchats-status*.webm
+chatshade-chat*.txt
+chatshade-chat*.json
+chatshade-settings*.json
+chatshade-theme*.json
+
+# Local tooling and credentials
+.idea/
+/.vscode/settings.json
+*.code-workspace
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+.DS_Store
+Thumbs.db

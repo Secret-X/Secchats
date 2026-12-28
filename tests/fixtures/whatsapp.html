@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WhatsApp fixture</title>
+    <style>
+      #pane-side [role="row"] {
+        padding-block: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="pane-side" aria-label="Chat list">
+        <div role="row" data-testid="list-item-fixture">
+          <img
+            alt="Fixture contact"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2388aacc'/%3E%3C/svg%3E"
+          />
+          <span data-testid="cell-frame-title" title="Fixture contact">Fixture contact</span>
+          <span data-testid="cell-frame-secondary">A private preview</span>
+          <span data-testid="icon-unread-count">2</span>
+        </div>
+      </aside>
+      <main id="main">
+        <header>
+          <span data-testid="conversation-info-header-chat-title">Fixture contact</span>
+        </header>
+        <div data-testid="conversation-panel-messages">
+          <div class="message-out">
+            <div data-testid="msg-container">
+              <span data-testid="selectable-text">A synthetic private message.</span>
+              <i data-icon="msg-check" aria-hidden="true">✓</i>
+            </div>
+          </div>
+          <div class="message-in">
+            <div class="copyable-text">Synthetic reply</div>
+          </div>
+        </div>
+        <div data-animate-media-viewer>
+          <img
+            alt="Fixture media"
+            width="48"
+            height="48"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='navy'/%3E%3C/svg%3E"
+          />
+        </div>
+        <footer>
+          <div contenteditable="true"><span class="selectable-text">Synthetic draft</span></div>
+        </footer>
+      </main>
+      <nav>
+        <button data-testid="channels-tab">Channels</button>
+        <button data-testid="community-fixture">
+          <span data-icon="communities"></span>Communities
+        </button>
+        <button data-testid="settings-tab">Settings</button>
+      </nav>
+    </div>
+  </body>
+</html>

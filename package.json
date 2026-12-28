@@ -1,0 +1,44 @@
+{
+  "name": "secchats",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local visual privacy, themes and productivity tools for WhatsApp Web on Chromium.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build && node scripts/verify-output.mjs chrome-mv3",
+    "build:edge": "wxt build -b edge && node scripts/verify-output.mjs edge-mv3",
+    "zip": "wxt zip && node scripts/verify-output.mjs chrome-mv3",
+    "zip:edge": "wxt zip -b edge && node scripts/verify-output.mjs edge-mv3",
+    "prepare": "wxt prepare",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "oxlint --deny-warnings entrypoints src tests scripts wxt.config.ts vitest.config.ts playwright.config.ts",
+    "format": "oxfmt entrypoints src tests scripts wxt.config.ts vitest.config.ts playwright.config.ts package.json",
+    "format:check": "oxfmt --check entrypoints src tests scripts wxt.config.ts vitest.config.ts playwright.config.ts package.json",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "pnpm run test:unit && pnpm run test:e2e",
+    "validate": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:unit && pnpm run build && pnpm run build:edge && pnpm run test:e2e"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@wxt-dev/module-react": "1.2.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wxt": "0.21.5"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

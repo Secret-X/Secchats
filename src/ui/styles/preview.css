@@ -1,0 +1,86 @@
+.sample[data-amoled="true"] :is(.sample-row, .sample-chat) {
+  background: black;
+  color: white;
+}
+.sample[data-amoled="true"] .sample-row > div span,
+.sample[data-amoled="true"] .sample-row > :last-child {
+  color: #ccc;
+}
+.sample-bubble {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.sample {
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+}
+
+.sample figcaption,
+.sample-row,
+.sample-bubble {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sample figcaption {
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.sample figcaption span,
+.sample-row > :last-child {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sample-row {
+  padding: var(--space-4);
+}
+.sample-row > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.sample-row > div span {
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+}
+
+.sample-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--color-paper-3);
+  color: var(--color-ink-2);
+  border-radius: 50%;
+  font-weight: 650;
+}
+
+.sample-chat {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-paper-3);
+}
+
+.sample-bubble {
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  background: var(--color-tint);
+  border-radius: 12px 2px 12px 12px;
+}
+
+.sample-bubble svg {
+  width: 80px;
+  flex: none;
+  border-radius: 6px;
+}

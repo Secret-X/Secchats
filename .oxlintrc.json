@@ -1,0 +1,8 @@
+{
+  "plugins": ["typescript", "import"],
+  "rules": {
+    "no-console": ["error", { "allow": ["warn"] }],
+    "typescript/no-explicit-any": "error",
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"]
+  }
+}

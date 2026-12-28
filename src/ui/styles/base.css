@@ -1,0 +1,96 @@
+:root {
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-size: 100%;
+  line-height: 1.5;
+  font-synthesis: none;
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  accent-color: var(--color-accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+figure,
+h1,
+h2,
+h3,
+p,
+input,
+fieldset {
+  margin: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+body {
+  font: inherit;
+  font-size: var(--text-sm);
+  caret-color: var(--color-accent);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+select,
+input[type="file"],
+input[type="range"] {
+  min-height: var(--control-height);
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+button,
+select,
+input,
+input::file-selector-button {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,46 @@
+name: SECCHATS extension checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps --no-shell chromium
+      - run: pnpm run validate
+      - run: pnpm run zip
+      - run: pnpm run zip:edge
+      - name: Locate both archives for this version
+        id: archives
+        run: |
+          version=$(node -p "require('./package.json').version")
+          for target in chrome edge; do
+            archive=".output/secchats-$version-$target.zip"
+            test -s "$archive"
+            echo "$target=$archive" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: secchats-chromium-mv3
+          path: |
+            ${{ steps.archives.outputs.chrome }}
+            ${{ steps.archives.outputs.edge }}
+          include-hidden-files: true
+          if-no-files-found: error
